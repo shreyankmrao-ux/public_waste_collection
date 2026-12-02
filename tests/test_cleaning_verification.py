@@ -269,6 +269,26 @@ class MongoPersistenceTests(unittest.TestCase):
         self.assertIn(b"Test Citizen", response.data)
         self.assertIn(b"Waste Collection Staff", response.data)
 
+    def test_my_reports_links_before_and_after_photos_to_full_images(self):
+        report_id = self.create_assigned_report()
+        self.database.reports.update_one(
+            {"id": report_id},
+            {"$set": {"after_photo": "after.jpg"}}
+        )
+        self.set_user("citizen@example.test")
+
+        response = self.client.get("/my_reports")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(
+            b'<a href="/uploads/before.jpg" target="_blank" rel="noopener">',
+            response.data
+        )
+        self.assertIn(
+            b'<a href="/uploads/after.jpg" target="_blank" rel="noopener">',
+            response.data
+        )
+
     def test_init_preserves_credentials_and_increments_existing_ids(self):
         self.database.users.update_one(
             {"email_normalized": "admin@gmail.com"},
