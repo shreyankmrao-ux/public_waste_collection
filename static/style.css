@@ -113,7 +113,8 @@ button { cursor: pointer; font: inherit; }
 .admin-reports-table th:nth-child(9), .admin-reports-table td:nth-child(9) { width: 7%; }
 .admin-reports-table th:nth-child(10), .admin-reports-table td:nth-child(10) { width: 9%; }
 .admin-reports-table th:nth-child(11), .admin-reports-table td:nth-child(11) { width: 10%; }
-.admin-reports-table td { overflow-wrap: normal; word-break: normal; }
+.admin-reports-table th, .admin-reports-table td { padding-right: 18px; padding-left: 18px; }
+.admin-reports-table td { overflow-wrap: anywhere; word-break: normal; }
 .admin-reports-table td:nth-child(9) .status { white-space: nowrap; }
 .admin-reports-table .admin-report-image { width: 88px; height: 66px; }
 .admin-reports-table .inline-form { min-width: 0; align-items: stretch; flex-direction: column; }
